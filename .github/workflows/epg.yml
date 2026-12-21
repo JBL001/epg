@@ -20,11 +20,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Unisci le guide
-        run: python merge.py
+        run: |
+          python merge.py
+          gunzip -kf guide.xml.gz   # versione non compressa per le app che non leggono .gz
       - name: Salva il file aggiornato
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add guide.xml.gz
+          git add guide.xml.gz guide.xml
           git commit -m "EPG aggiornata $(date -u +'%Y-%m-%d %H:%M')" || echo "Nessuna modifica"
           git push
