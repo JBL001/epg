@@ -6,9 +6,11 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 SOURCES = [
-    # Rai, Mediaset, Sky Italia
-    "https://raw.githubusercontent.com/crisvale/channels-and-epg/main/epg/italy.xml.gz",
-    # DAZN
+    # Italia completa: Rai, Mediaset, Sky, DAZN (263 canali)
+    "https://iptv-epg.org/files/epg-it.xml",
+    # Riserva: canali italiani di EPGShare01
+    "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
+    # DAZN (Italia e altri Paesi)
     "https://raw.githubusercontent.com/exdelins/epg-dazn/guide/dazn.xml",
 ]
 OUTPUT = "guide.xml.gz"
